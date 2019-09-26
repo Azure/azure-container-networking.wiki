@@ -1,4 +1,4 @@
-# Steps for updating Azure-NPM manually:
+# Steps for updating/resetting Azure-NPM manually:
 ## 1. Save all network policies applied to your cluster
 ```
 mkdir -p networkpolicies
