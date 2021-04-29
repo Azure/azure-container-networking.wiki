@@ -51,10 +51,10 @@ spec:
       ports:
         - port: 81
 ```
-Old behavior would have **allowed** _Port 80 and Port 81 traffic from and to app=test Pods_. 
+Old behavior would have **allowed** _Port 80 and Port 81 traffic from app=test Pods to all pods of testpolicy namespace_. 
 
 With new 1.3.0 NPM, the correct behavior will be enforced.
-_Port 80 traffic is_ **blocked** _and Port 81 will be **allowed**_.
+_Port 80 traffic is_ **blocked** _and Port 81 will be **allowed**_ from app=test Pods to all pods of testpolicy namespace.
 
 ### Take this example Policy 2
 ```yaml
