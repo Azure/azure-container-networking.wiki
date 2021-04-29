@@ -26,7 +26,7 @@ Some rule example of this behavior
 4. If there is one allow rule in INGRESS and one (or more) DENY rule(s) in EGRESS - applicable traffic will be DENIED
 4. If INGRESS and EGRESS have allow rules - traffic is allowed.
 
-Take this example Policy
+### Take this example Policy
 ```yaml
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
