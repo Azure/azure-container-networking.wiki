@@ -28,7 +28,7 @@ Some rule example of this behavior
 
 
 
-Terminology:
+## Terminology:
 Ingress = Ingress rule which gets applied on the destination Pod
 Egress = Egress rule which gets applied on the Source Pod
 
