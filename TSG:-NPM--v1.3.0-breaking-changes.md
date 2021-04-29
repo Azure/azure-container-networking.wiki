@@ -51,10 +51,10 @@ spec:
       ports:
         - port: 81
 ```
-Old behavior would have allowed Port 80 and Port 81 traffic from and to app=test Pods. 
+Old behavior would have **allowed** _Port 80 and Port 81 traffic from and to app=test Pods_. 
 
 With new 1.3.0 NPM, the correct behavior will be enforced.
-Port 80 traffic is blocked and Port 81 will be allowed
+_Port 80 traffic is_ **blocked** _and Port 81 will be **allowed**_.
 
 ## Terminology:
 Ingress = Ingress rule which gets applied on the destination Pod
