@@ -9,6 +9,7 @@ NPM used to take a decision on a given packets based on rules in a single direct
 - (NO RULES) - Packet ALLOWED
 
 #New and correct behavior >v1.3.0
+
 With the latest update, NPM evaluates both ingress and egress rules to take a decision on the packet. In either direction, if there is one or more explicit deny rules without a ALLOW in that particular packet direction, NPM will drop the packet.
 Current Behavior:
 - (<span style="color:blue">Ingress allow rule 1 </span>) **AND** (<span style="color:red">egress deny rule 1</span>) - Packet DROPPED
