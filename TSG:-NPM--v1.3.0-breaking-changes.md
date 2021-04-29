@@ -30,6 +30,7 @@ Some rule example of this behavior
 
 ## Terminology:
 Ingress = Ingress rule which gets applied on the destination Pod
+
 Egress = Egress rule which gets applied on the Source Pod
 
 For TCP connections: only the first SYN packet will go through the rules, once the rules allow the SYN packet and connection is established, NPM will not interfere.
