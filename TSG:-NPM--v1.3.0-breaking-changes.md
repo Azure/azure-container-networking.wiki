@@ -26,7 +26,7 @@ Some rule example of this behavior
 4. If there is one allow rule in INGRESS and one (or more) DENY rule(s) in EGRESS - applicable traffic will be DENIED
 4. If INGRESS and EGRESS have allow rules - traffic is allowed.
 
-### Take this example Policy
+### Take this example Policy 1
 ```yaml
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -55,6 +55,28 @@ Old behavior would have **allowed** _Port 80 and Port 81 traffic from and to app
 
 With new 1.3.0 NPM, the correct behavior will be enforced.
 _Port 80 traffic is_ **blocked** _and Port 81 will be **allowed**_.
+
+### Take this example Policy 2
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: untitled-policy
+  namespace: testpolicy
+spec:
+  podSelector: {}
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: test
+      ports:
+        - port: 80
+        - port: 81
+```
+Old behavior would **allow** _Port 80 and Port 81 traffic from and to app=test Pods_. 
+
+With new 1.3.0 NPM, same behavior, would **allow** _Port 80 and Port 81 traffic from and to app=test Pods_. 
 
 ## Terminology:
 Ingress = Ingress rule which gets applied on the destination Pod
