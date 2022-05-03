@@ -33,4 +33,4 @@ ipset -L --name | grep azure-npm-" | wc -l # should return 0 (make sure there ar
 kubectl delete ds azure-npm -n kube-system --grace-period=0 --force && \
 kubectl apply -f https://raw.githubusercontent.com/Azure/azure-container-networking/master/npm/azure-npm.yaml
 ```
-## 6. Re-apply saved network policies from ```networkpolicies/``` directory
+## 7. Re-apply saved network policies from ```networkpolicies/``` directory
