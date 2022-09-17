@@ -18,9 +18,9 @@ ingress:
     - ipBlock:
         cidr: 168.63.129.16/32
 ```
-### Identify if your cluster is affected:
+## Identify if your cluster is affected:
 
-There are two ways to check.
+**There are two ways to check.**
 1. Easier is this first one to get NPM logs. Through logs you can see the NPM version 1 or 2 along with image version. **Version 2 has this change.** 
 
 Command to run: `kubectl logs -n kube-system <npm pod name> | head -n 5`
