@@ -18,6 +18,38 @@ ingress:
     - ipBlock:
         cidr: 168.63.129.16/32
 ```
+### Identify if your cluster is affected:
 
+There are two ways to check.
+1. Easier is this first one to get NPM logs. Through logs you can see the NPM version 1 or 2 along with image version. **Version 2 has this change.** 
+
+Command to run: `kubectl logs -n kube-system <npm pod name> | head -n 5`
+```
+ I0916 21:02:48.930097       1 start.go:77] starting NPM version 2 with image v1.4.32
+```
+2. through Azure NPM configmap
+Command to run: `kubectl get configmap -n kube-system azure-npm-config -oyaml`.
+If below two options are true, then you might be affected.  
+```
+         "EnableV2NPM":             true,
+         "PlaceAzureChainFirst":    true
+```
+```yaml
+apiVersion: v1
+data:
+  azure-npm.json: |
+    {
+        "ResyncPeriodInMinutes": 15,
+        "ListeningPort":         10091,
+        "ListeningAddress":      "0.0.0.0",
+        "Toggles": {
+            "EnablePrometheusMetrics": true,
+            "EnablePprof":             false,
+            "EnableHTTPDebugAPI":      true,
+            "EnableV2NPM":             true,         <- this
+            "PlaceAzureChainFirst":    true          <- this
+        }
+    }
+```
 # More Detail on the change to LoadBalancer Traffic
 See [this PR](https://github.com/Azure/azure-container-networking/pull/1086) for complete details.
