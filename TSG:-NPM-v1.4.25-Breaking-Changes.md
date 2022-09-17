@@ -17,6 +17,8 @@ ingress:
 ⁠- from:
     - ipBlock:
         cidr: 168.63.129.16/32
+    - ipBlock:
+        cidr: <Request originating CIDR block>
 ```
 ## Identify if your cluster is affected:
 
