@@ -10,7 +10,7 @@ Also, NPM now only processes *new* connections, so if a connection fails, then i
 
 ## Mitigation:
 
-This below ingress rule will help mitigate this issue. Along with this rule, allowed the list of clients to connect to your pod should also be allowed. 
+This below ingress rule will help mitigate this issue. Along with this rule, allow the list of clients' IP Address CIDR block. 
 
 ```yaml
 ingress:
