@@ -10,7 +10,14 @@ Also, NPM now only processes *new* connections, so if a connection fails, then i
 
 ## Mitigation:
 
-This below ingress rule will help mitigate this issue. Along with this rule, allow the list of clients' IP Address CIDR block. 
+One of the below ingress rules will help mitigate this issue. 
+
+### If you know the Source IP Address' and CIDR block
+
+Your network policy isolating the LB service backend pods should allow these two:
+1. Azure LoadBalancer health probe IP Address (168.63.129.16/32)
+2. allow the list of clients' IP Address CIDR block.
+
 
 ```yaml
 ingress:
@@ -20,7 +27,7 @@ ingress:
     - ipBlock:
         cidr: <Request originating CIDR block>
 ```
-### IF the Source IPs are not known
+### If the Source IPs are not known
 
 Adding a port level allow rule for your service will also rectify the issue
 
