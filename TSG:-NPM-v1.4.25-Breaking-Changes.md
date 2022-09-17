@@ -20,6 +20,18 @@ ingress:
     - ipBlock:
         cidr: <Request originating CIDR block>
 ```
+### IF the Source IPs are not known
+
+Adding a port level allow rule for your service will also rectify the issue
+
+```yaml
+
+  ingress:
+    - ports:
+        - protocol: TCP
+          port: <YOUR SERVICE PORT IP>
+```
+
 ## Identify if your cluster is affected:
 
 **There are two ways to check.**
