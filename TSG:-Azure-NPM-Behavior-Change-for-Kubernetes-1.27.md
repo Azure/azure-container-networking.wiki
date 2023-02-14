@@ -30,7 +30,7 @@ Compare the Service's selector from step 1 to the NetworkPolicy's podSelector fr
 > NOTE: `podSelector={}` means the NetworkPolicy isolates *all* traffic.
 
 ##### Service has no selector?
-If the Service does *not* have a selector, find the Endpoints (backend Pods) e.g. with `kubectl describe svc -n $namespace`. Then find those Pods' labels e.g. with `kubectl get pod -n $namespace --show-labels`.
+If the Service does *not* have a selector, find the Endpoints (backend Pods) e.g. with `kubectl describe svc -n $serviceNamespace`. Then find those Pods' labels e.g. with `kubectl get pod -n $serviceNamespace --show-labels`.
 
 #### Review/Update NetworkPolicies
 If at least one NetworkPolicy isolates ingress to the Service, ensure your configuration allows all client IPs to the Service, in-line with the k8s specification.
