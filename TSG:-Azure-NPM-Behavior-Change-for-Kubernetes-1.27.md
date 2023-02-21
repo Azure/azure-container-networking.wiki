@@ -10,17 +10,17 @@ NOTE: Please upgrade `kubectl` to version >= 1.23.16 (the oldest stable version)
 This TSG has been tested on a cluster with k8s v1.24.9 using `kubectl` 1.23.16.
 
 ### 1. Get all relevant services
-#### Linux
+#### Bash Command
 `kubectl get svc --all-namespaces -o jsonpath="{range .items[*]}{.metadata.namespace} {.metadata.name} type={.spec.type} externalTrafficPolicy={.spec.externalTrafficPolicy} selector={.spec.selector} {'\n'}{end}" | grep "type=LoadBalancer\|type=NodePort" | grep -v "externalTrafficPolicy=Local"`
 
-#### Windows
+#### Powershell Command
 `kubectl get svc --all-namespaces -o jsonpath="{range .items[*]}{.metadata.namespace} {.metadata.name} type={.spec.type} externalTrafficPolicy={.spec.externalTrafficPolicy} selector={.spec.selector} {'\n'}{end}" | Select-String "type=LoadBalancer|type=NodePort" | Select-String -notMatch "externalTrafficPolicy=Local"`
 
 ### 2. For each Service, find relevant NetworkPolicies
-#### Linux
+#### Bash Command
 `kubectl get networkpolicy -n $serviceNamespace -o jsonpath="{range .items[*]}{.metadata.namespace} {.metadata.name} podSelector={.spec.podSelector} policyTypes={.spec.policyTypes} {'\n'}{end}" | grep 'policyTypes=\["Ingress"\|policyTypes=\["Egress","Ingress"\]'`
 
-#### Windows
+#### Powershell Command
 `kubectl get networkpolicy -n $serviceNamespace -o jsonpath="{range .items[*]}{.metadata.namespace} {.metadata.name} podSelector={.spec.podSelector} policyTypes={.spec.policyTypes} {'\n'}{end}" | Select-String 'policyTypes=\["Ingress"|policyTypes=\["Egress","Ingress"\]'`
 
 ### 3. Align NetworkPolicies with k8s specification
